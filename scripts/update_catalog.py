@@ -40,8 +40,10 @@ if os.path.exists(META_PATH):
 def ensure_screenshot_folder(pkg_name):
     folder = os.path.join(SCREENSHOTS_DIR, pkg_name)
     os.makedirs(folder, exist_ok=True)
-    keep_file = os.path.join(folder, ".gitkeep")
-    if not os.path.exists(keep_file):
+    valid_ext = (".png", ".jpg", ".jpeg", ".webp")
+    has_images = any(f.lower().endswith(valid_ext) for f in os.listdir(folder))
+    keep_file = os.path.join(folder, "null")
+    if not has_images and not os.path.exists(keep_file):
         with open(keep_file, "w", encoding="utf-8") as f:
             f.write("")
     return folder
@@ -118,6 +120,7 @@ def get_apk_info(apk_path):
             custom_meta[pkg_name]["screenshots"] = screenshots
 
     meta = custom_meta[pkg_name]
+    final_screenshots = screenshots if screenshots else meta.get("screenshots", [])
 
     return {
         "id": pkg_name,
@@ -132,7 +135,7 @@ def get_apk_info(apk_path):
         "rating": meta.get("rating", 0.0),
         "description": meta.get("description", "No description provided."),
         "icon": icon_out_path,
-        "screenshots": screenshots,
+        "screenshots": final_screenshots,
         "download_url": apk_path.replace("\\", "/")
     }
 
@@ -147,11 +150,11 @@ if os.path.exists(APKS_DIR):
 
 # Save seeded/updated meta.json back to disk
 with open(META_PATH, "w", encoding="utf-8") as f:
-    json.dump(custom_meta, f, indent=2)
+    json.dump(custom_meta, f, indent=2, ensure_ascii=False)
 
 # Save catalog.json
 catalog = {"store": "2014–2015 Android Store", "apps": apps}
 with open(CATALOG_PATH, "w", encoding="utf-8") as f:
-    json.dump(catalog, f, indent=2)
+    json.dump(catalog, f, indent=2, ensure_ascii=False)
 
 print(f"Updated {META_PATH} and {CATALOG_PATH} with {len(apps)} app(s).")

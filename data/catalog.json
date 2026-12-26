@@ -9,11 +9,12 @@
       "size": "5.01MB",
       "updated": "2026-12-26",
       "requirements": "Android 4.0",
-      "author": "Unknown",
+      "author": "Flipboard",
       "price": "Free",
-      "category": "Apps",
-      "rating": 0.0,
-      "description": "No description provided.",
+      "category": "News & Magazines",
+      "rating": 4.5,
+      "description": "Flipboard is your personal magazine. It is the most popular way to catch up on the news, read stories from around the world and browse the articles, videos and photos friends are sharing. To begin, pick a few interests and tap any of the tiles to begin flipping through your personal magazine.
+",
       "icon": "icons/flipboard.app.png",
       "screenshots": [],
       "download_url": "apks/flipboard.app.apk"

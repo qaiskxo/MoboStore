@@ -47,10 +47,10 @@
       "description": "No description provided.",
       "icon": "icons/flipboard.app.png",
       "screenshots": [
-        "screenshots/flipboard.app/Flipboard(1).png",
-        "screenshots/flipboard.app/Flipboard(2).png",
-        "screenshots/flipboard.app/Flipboard(3).png",
-        "screenshots/flipboard.app/Flipboard.png"
+        "screenshots/Flipboard(1).png",
+        "screenshots/Flipboard(2).png",
+        "screenshots/Flipboard(3).png",
+        "screenshots/Flipboard.png"
       ],
       "download_url": "apks/flipboard.app.apk"
     }

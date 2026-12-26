@@ -16,18 +16,16 @@ os.makedirs(SCREENSHOTS_DIR, exist_ok=True)
 os.makedirs(DATA_DIR, exist_ok=True)
 
 SDK_TO_ANDROID = {
-    "1": "Android 1.0", "2": "Android 1.1", "3": "Android 1.5",
-    "4": "Android 1.6", "5": "Android 2.0", "6": "Android 2.0.1",
-    "7": "Android 2.1", "8": "Android 2.2", "9": "Android 2.3",
-    "10": "Android 2.3.3", "11": "Android 3.0", "12": "Android 3.1",
-    "13": "Android 3.2", "14": "Android 4.0", "15": "Android 4.0.3",
-    "16": "Android 4.1", "17": "Android 4.2", "18": "Android 4.3",
-    "19": "Android 4.4", "20": "Android 4.4W", "21": "Android 5.0",
-    "22": "Android 5.1", "23": "Android 6.0", "24": "Android 7.0",
-    "25": "Android 7.1", "26": "Android 8.0", "27": "Android 8.1",
-    "28": "Android 9", "29": "Android 10", "30": "Android 11",
-    "31": "Android 12", "32": "Android 12L", "33": "Android 13",
-    "34": "Android 14", "35": "Android 15", "36": "Android 16"
+    "14": "Android 4.0",
+    "15": "Android 4.0.3",
+    "16": "Android 4.1",
+    "17": "Android 4.2",
+    "18": "Android 4.3",
+    "19": "Android 4.4 KitKat",
+    "20": "Android 4.4W KitKat Wear",
+    "21": "Android 5.0 Lollipop",
+    "22": "Android 5.1 Lollipop",
+    "23": "Android 6.0 Marshmallow",
 }
 
 custom_meta = {}
@@ -38,6 +36,7 @@ if os.path.exists(META_PATH):
         except json.JSONDecodeError:
             custom_meta = {}
 
+
 def ensure_screenshot_folder(pkg_name):
     folder = os.path.join(SCREENSHOTS_DIR, pkg_name)
     os.makedirs(folder, exist_ok=True)
@@ -47,6 +46,7 @@ def ensure_screenshot_folder(pkg_name):
             f.write("")
     return folder
 
+
 def get_screenshots(pkg_name):
     folder = ensure_screenshot_folder(pkg_name)
     valid_ext = (".png", ".jpg", ".jpeg", ".webp")
@@ -55,6 +55,7 @@ def get_screenshots(pkg_name):
         for fname in sorted(os.listdir(folder))
         if fname.lower().endswith(valid_ext)
     ]
+
 
 def get_apk_info(apk_path):
     result = subprocess.run(
@@ -97,6 +98,8 @@ def get_apk_info(apk_path):
         else f"{size_bytes / 1024:.0f}KB"
     )
 
+    screenshots = get_screenshots(pkg_name)
+
     # Seed data/meta.json with a template if this package isn't there yet
     if pkg_name not in custom_meta:
         custom_meta[pkg_name] = {
@@ -105,11 +108,16 @@ def get_apk_info(apk_path):
             "price": "Free",
             "requirements": requirements,
             "rating": 0.0,
-            "description": "No description provided."
+            "description": "No description provided.",
+            "screenshots": screenshots
         }
+    else:
+        # Keep existing manual edits, but sync screenshots list if files exist
+        custom_meta[pkg_name].pop("updated", None)
+        if screenshots or "screenshots" not in custom_meta[pkg_name]:
+            custom_meta[pkg_name]["screenshots"] = screenshots
 
     meta = custom_meta[pkg_name]
-    screenshots = get_screenshots(pkg_name)
 
     return {
         "id": pkg_name,
@@ -128,6 +136,7 @@ def get_apk_info(apk_path):
         "download_url": apk_path.replace("\\", "/")
     }
 
+
 apps = []
 if os.path.exists(APKS_DIR):
     for filename in sorted(os.listdir(APKS_DIR)):
@@ -141,7 +150,7 @@ with open(META_PATH, "w", encoding="utf-8") as f:
     json.dump(custom_meta, f, indent=2)
 
 # Save catalog.json
-catalog = {"store": "My 2014 Store", "apps": apps}
+catalog = {"store": "2014–2015 Android Store", "apps": apps}
 with open(CATALOG_PATH, "w", encoding="utf-8") as f:
     json.dump(catalog, f, indent=2)
 

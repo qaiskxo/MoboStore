@@ -3,7 +3,6 @@ import re
 import json
 import zipfile
 import subprocess
-from datetime import datetime
 
 APKS_DIR = "apks"
 ICONS_DIR = "icons"
@@ -98,15 +97,12 @@ def get_apk_info(apk_path):
         else f"{size_bytes / 1024:.0f}KB"
     )
 
-    fallback_date = datetime.fromtimestamp(os.path.getmtime(apk_path)).strftime("%Y-%m-%d")
-
     # Seed data/meta.json with a template if this package isn't there yet
     if pkg_name not in custom_meta:
         custom_meta[pkg_name] = {
             "author": "Unknown",
             "category": "Apps",
             "price": "Free",
-            "updated": fallback_date,
             "requirements": requirements,
             "rating": 0.0,
             "description": "No description provided."
@@ -121,7 +117,6 @@ def get_apk_info(apk_path):
         "version": ver_name,
         "version_code": ver_code,
         "size": size_str,
-        "updated": meta.get("updated", fallback_date),
         "requirements": meta.get("requirements", requirements),
         "author": meta.get("author", "Unknown"),
         "price": meta.get("price", "Free"),

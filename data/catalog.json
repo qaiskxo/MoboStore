@@ -1,26 +1,42 @@
 {
-    "store":  "MoboStore - infy.uk",
-    "apps":  [
-                 {
-                     "id":  "flipboard.app",
-                     "name":  "Flipboard",
-                     "version":  "2.3.1",
-                     "version_code":  "2255",
-                     "size":  "5.01MB",
-                     "requirements":  "Android 4.0",
-                     "author":  "Flipboard",
-                     "price":  "Free",
-                     "category":  "News \u0026 Magazines",
-                     "rating":  4.5,
-                     "description":  "Flipboard is your personal magazine. It is the most popular way to catch up on the news, read stories from around the world and browse the articles, videos and photos friends are sharing. To begin, pick a few interests and tap any of the tiles to begin flipping through your personal magazine.",
-                     "icon":  "icons/flipboard.app.png",
-                     "screenshots":  [
-                                         "screenshots/flipboard.app/Flipboard(1).png",
-                                         "screenshots/flipboard.app/Flipboard(2).png",
-                                         "screenshots/flipboard.app/Flipboard(3).png",
-                                         "screenshots/flipboard.app/Flipboard.png"
-                                     ],
-                     "download_url":  "apks/flipboard.app.apk"
-                 }
-             ]
+  "store": "2014\u20132015 Android Store",
+  "apps": [
+    {
+      "id": "com.mx.browser",
+      "name": "Maxthon Browser",
+      "version": "4.0.5.2000",
+      "version_code": "2842",
+      "size": "5.93MB",
+      "requirements": "Android (API 8)",
+      "author": "Unknown",
+      "price": "Free",
+      "category": "Apps",
+      "rating": 0.0,
+      "description": "No description provided.",
+      "icon": "icons/com.mx.browser.png",
+      "screenshots": [],
+      "download_url": "apks/com.mx.browser_4.0.5.2000-2842_minAPI8(armeabi)(nodpi)_apkmirror.com.apk"
+    },
+    {
+      "id": "flipboard.app",
+      "name": "Flipboard",
+      "version": "2.3.1",
+      "version_code": "2255",
+      "size": "5.01MB",
+      "requirements": "Android 4.0",
+      "author": "Unknown",
+      "price": "Free",
+      "category": "Apps",
+      "rating": 0.0,
+      "description": "No description provided.",
+      "icon": "icons/flipboard.app.png",
+      "screenshots": [
+        "screenshots/flipboard.app/Flipboard(1).png",
+        "screenshots/flipboard.app/Flipboard(2).png",
+        "screenshots/flipboard.app/Flipboard(3).png",
+        "screenshots/flipboard.app/Flipboard.png"
+      ],
+      "download_url": "apks/flipboard.app.apk"
+    }
+  ]
 }

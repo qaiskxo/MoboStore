@@ -242,21 +242,23 @@
       "download_url": "apks/com.mx.browser_4.0.5.2000-2842_minAPI8(armeabi)(nodpi)_apkmirror.com.apk"
     },
     {
-      "id": "com.sgiggle.production",
-      "name": "Tango",
-      "version": "3.7.91828",
-      "version_code": "1403111930",
-      "size": "23.59MB",
-      "requirements": "Android (API 9)",
-      "author": "Unknown",
-      "price": "Free",
-      "category": "Apps",
-      "rating": 0.0,
-      "description": "No description provided.",
-      "icon": "icons/com.sgiggle.production.png",
-      "screenshots": [],
-      "download_url": "apks/com.sgiggle.production_3.7.91828_paid-www.apkhere.com.apk"
-    },
+{
+  "id": "com.sgiggle.production",
+  "name": "Tango Messenger, Video & Calls",
+  "version": "3.7.91828",
+  "version_code": "0",
+  "size": "23.59MB",
+  "requirements": "Android 2.3",
+  "author": "Tango",
+  "price": "Free",
+  "category": "Communication",
+  "rating": 4.5,
+  "updated": "2014-06-19",
+  "description": "Tango is a free messaging service that allows you to connect, get social, and have fun with those who matter most to you. Send text messages, make video & voice calls, share photos, meet new friends, play games, send music messages powered by Spotify & more! Join the hundreds of millions of people around the world using Tango as their #1 messaging app & new mobile social network.\n\nFree & Easy to Use:\n- All video & phone calls & text messages are free locally & globally\n- Calls & messages don't use your minutes or SMS plan\n- No login & password - create an account in seconds\n- Automatically finds your friends using Tango\n- Calls & messages work just like they do on your phone\n- Always on so you don't miss a thing\n\nConnect:\n- High quality video & voice calls & messages\n- 1 to 1 & group chat with up to 300 friends\n- Works across most smartphones, tablets, & PCs\n- Great quality voice & video calls on 3G, 4G, & Wi-Fi\n\nGet Social:\n- Personalize your profile with status updates & photos\n- Edit, share, comment & like photos\n- Post status, videos, music clips, links, audio messages, and animated surprises to the News Feed\n- Easily find friends nearby or anywhere in the world\n- Connect with friends of friends in \"People You May Know\"\n\nHave Fun:\n- Browse Channels in different categories, including entertainment, sports, music, lifestyle, and news\n- Follow your favorite brands to find and share fun videos, photos, links, and more\n- Challenge friends, send gifts, & climb leaderboards in 40+ featured games on Tango\n- Discover, listen & share songs powered by Spotify\n- Personalize your calls & messages with fun animations\n- Play a mini-game or share photos during a call\n\nAwards:\n- Best Communication App - 2013 Appy Awards\n- Best Texting App - 2013 About.com Reader's Choice Awards\n- Must Have Apps List - 2013 Verizon Wireless",
+  "icon": "icons/com.sgiggle.production.png",
+  "screenshots": [],
+  "download_url": "apks/com.sgiggle.production_3.7.91828.apk"
+},
     {
       "id": "flipboard.app",
       "name": "Flipboard",

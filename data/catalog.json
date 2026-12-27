@@ -274,20 +274,37 @@
       "download_url": "apks/flipboard.app.apk"
     },
     {
-      "id": "com.mobogenie",
-      "name": "Mobogenie",
-      "version": "1.2.1",
-      "version_code": "33",
-      "size": "4.01MB",
-      "requirements": "Android (API 8)",
-      "author": "Unknown",
-      "price": "Free",
-      "category": "Apps",
-      "rating": 0.0,
-      "description": "No description provided.",
-      "icon": "icons/com.mobogenie.png",
-      "screenshots": [],
-      "download_url": "apks/mobogenie_1021.apk"
+     id: "com.mobogenie.markets"
+Copy path
+name: "Mobogenie"
+Copy path
+version: "1.2.0"
+Copy path
+version_code: "120"
+Copy path
+size: "3.78MB"
+Copy path
+requirements: "Android 2.2"
+Copy path
+author: "mobogenie.com"
+Copy path
+price: "Free"
+Copy path
+category: "Tools"
+Copy path
+rating: 0
+Copy path
+updated: "2014-06-19"
+Copy path
+description: "What makes Mobogenie the must-have app for your Android phone? ★ You can download cool apps, games, ringtones, wallpapers and YouTube videos directly to your Android device without a computer! ★ Trust Mobogenie to bring you fantastic apps hidden in the secret stashes of Google Play. ★ Find apps you wanted in seconds, and discover great apps you have never known. ★ Search store apps directly in Mobogenie. Now also comes integrated with Facebook topics and Twitter trends. ★ Enjoy all your favorite videos on YouTube, and download videos to watch and share!"
+Copy path
+icon: "icons/com.mobogenie.markets.png"
+Copy path
+banner: ""
+Copy path
+screenshots: []
+Copy path
+download_url: "apks/com.mobogenie.markets-1.2.0.apk"
     },
     {
       "id": "com.android.vending",

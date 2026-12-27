@@ -37,26 +37,21 @@ if os.path.exists(META_PATH):
             custom_meta = {}
 
 
-def ensure_screenshot_folder(pkg_name):
-    folder = os.path.join(SCREENSHOTS_DIR, pkg_name)
-    os.makedirs(folder, exist_ok=True)
-    valid_ext = (".png", ".jpg", ".jpeg", ".webp")
-    has_images = any(f.lower().endswith(valid_ext) for f in os.listdir(folder))
-    keep_file = os.path.join(folder, "null")
-    if not has_images and not os.path.exists(keep_file):
-        with open(keep_file, "w", encoding="utf-8") as f:
-            f.write("")
-    return folder
-
-
 def get_screenshots(pkg_name):
-    folder = ensure_screenshot_folder(pkg_name)
     valid_ext = (".png", ".jpg", ".jpeg", ".webp")
-    return [
-        f"screenshots/{pkg_name}/{fname}"
-        for fname in sorted(os.listdir(folder))
-        if fname.lower().endswith(valid_ext)
-    ]
+    if not os.path.isdir(SCREENSHOTS_DIR):
+        return []
+    matches = []
+    for fname in sorted(os.listdir(SCREENSHOTS_DIR)):
+        full = os.path.join(SCREENSHOTS_DIR, fname)
+        if not os.path.isfile(full):
+            continue
+        stem, ext = os.path.splitext(fname)
+        if ext.lower() not in valid_ext:
+            continue
+        if stem == pkg_name or stem.startswith(f"{pkg_name}-") or stem.startswith(f"{pkg_name}_"):
+            matches.append(f"screenshots/{fname}")
+    return matches
 
 
 def get_apk_info(apk_path):
@@ -147,6 +142,17 @@ if os.path.exists(APKS_DIR):
             info = get_apk_info(os.path.join(APKS_DIR, filename))
             if info:
                 apps.append(info)
+
+# Keep a single flat placeholder in screenshots/ if no images exist yet
+valid_ext = (".png", ".jpg", ".jpeg", ".webp")
+if not any(
+    os.path.isfile(os.path.join(SCREENSHOTS_DIR, f)) and f.lower().endswith(valid_ext)
+    for f in os.listdir(SCREENSHOTS_DIR)
+):
+    keep_file = os.path.join(SCREENSHOTS_DIR, "null")
+    if not os.path.exists(keep_file):
+        with open(keep_file, "w", encoding="utf-8") as f:
+            f.write("")
 
 # Save seeded/updated meta.json back to disk
 with open(META_PATH, "w", encoding="utf-8") as f:
